@@ -1,0 +1,19 @@
+---
+layout: default
+---
+
+<nav class="thtt-breadcrumb">
+  <a href="{{ '/' | relative_url }}">Đề thi HSG Toán Quốc gia (VMO)</a> / <strong>Năm học {{ page.year }}</strong>
+</nav>
+
+<header class="thtt-issue-header">
+  <div>
+    <span class="thtt-issue-badge">VMO {{ page.year }} &middot; Bộ Giáo dục và Đào tạo</span>
+    <h1 style="margin: 6px 0 10px;">{{ page.title }}</h1>
+    {% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="thtt-body">
+  {{ content }}
+</div>

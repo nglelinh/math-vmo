@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+<section class="thtt-hero">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.subtitle | default: "Thư viện số hóa đề thi và đáp án chính thức Kỳ thi chọn Học sinh giỏi Quốc gia THPT môn Toán (VMO)." }}</p>
+</section>
+
+{{ content }}
+
+<div class="thtt-issue-grid">
+  {% for item in site.data.vmo_exams.exams %}
+  <a class="thtt-issue-card" href="{{ item.url | relative_url }}">
+    <div class="thtt-issue-card-body">
+      <span class="thtt-issue-badge">VMO {{ item.year }}</span>
+      <h3 class="thtt-issue-card-title">{{ item.title }}</h3>
+      <p class="thtt-issue-card-meta">{{ item.problems }} bài toán &middot; {{ item.date_day1 }} &ndash; {{ item.date_day2 }}</p>
+      {% if item.summary %}<p style="font-size:0.9rem;color:#555;margin-top:6px;">{{ item.summary }}</p>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
