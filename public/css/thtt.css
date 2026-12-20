@@ -247,3 +247,20 @@
     column-count: 1;
   }
 }
+
+/* Single-column exam/issue header (when no cover image is present) */
+.thtt-issue-header.vmo-exam-header,
+.thtt-issue-header:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+/* Ensure sidebar section heading aligns with sidebar items without left clipping */
+.sidebar-section-heading {
+  margin: 1rem 0 0.35rem;
+  padding: 0 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
