@@ -1,38 +1,36 @@
 ---
 layout: null
 ---
-{%- assign lessons = "" | split: "" -%}
-{%- for post in site.posts -%}
-  {%- assign ch = post.chapter | append: "" -%}
-  {%- if ch == "" -%}
-    {%- assign cats = post.categories | join: " " -%}
-    {%- assign parts = cats | split: "chapter" -%}
-    {%- if parts.size > 1 -%}
-      {%- assign ch = parts[1] | split: " " | first -%}
-    {%- endif -%}
-  {%- endif -%}
-  {%- unless post.url contains "/reference/" -%}
-  {%- if ch != "" and ch != "home" and post.layout == "post" -%}
-    {%- assign lessons = lessons | push: post -%}
-  {%- endif -%}
-  {%- endunless -%}
-{%- endfor -%}
+{%- comment -%}
+  Search index for math-vmo. Content lives in site.pages (not in _posts), so index pages
+  whose URL starts with one of the content prefixes. Internal tracking notes: README.md.
+{%- endcomment -%}
+{%- assign prefixes = "/" | split: "|" -%}
 [
-{%- for post in lessons %}
-  {%- assign ch = post.chapter | append: "" -%}
-  {%- if ch == "" -%}
-    {%- assign cats = post.categories | join: " " -%}
-    {%- assign parts = cats | split: "chapter" -%}
-    {%- assign ch = parts[1] | split: " " | first -%}
-  {%- endif %}
+{%- assign first = true -%}
+{%- for p in site.pages -%}
+  {%- assign u = p.url | append: "" -%}
+  {%- assign lay = p.layout | append: "" -%}
+  {%- assign ok = false -%}
+  {%- if lay != "" and lay != "null" and p.title -%}
+    {%- for pre in prefixes -%}{%- assign head = u | slice: 0, pre.size -%}{%- if head == pre -%}{%- assign ok = true -%}{%- endif -%}{%- endfor -%}
+  {%- endif -%}
+  {%- if u contains ".json" or u contains ".xml" or u contains ".txt" or u contains "/login" or u contains "404" or u contains "/reference" -%}{%- assign ok = false -%}{%- endif -%}
+  {%- if ok -%}
+    {%- assign sec = "" -%}
+    {%- assign y = p.year | append: "" -%}
+    {%- if y != "" -%}{%- assign sec = "VMO " | append: y -%}{%- elsif u == "/" -%}{%- assign sec = "Trang chủ" -%}{%- endif -%}
+    {%- if sec == "" -%}{%- assign sec = "Khác" -%}{%- endif -%}
+    {%- unless first %},{% endunless %}{% assign first = false %}
   {
-    "title": {{ post.title | jsonify }},
-    "url": {{ post.url | relative_url | jsonify }},
-    "chapter": {{ ch | jsonify }},
-    "order": {{ post.order | default: 0 | jsonify }},
-    "lang": {{ post.lang | default: site.default_lang | default: "vi" | jsonify }},
-    "excerpt": {{ post.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }},
-    "content": {{ post.content | strip_html | strip_newlines | truncate: 1200 | jsonify }}
-  }{% unless forloop.last %},{% endunless %}
+    "title": {{ p.title | jsonify }},
+    "url": {{ u | relative_url | jsonify }},
+    "chapter": {{ sec | jsonify }},
+    "order": {{ p.order | default: 0 | jsonify }},
+    "lang": "vi",
+    "excerpt": {{ p.excerpt | replace: "&middot;", "·" | replace: "&nbsp;", " " | replace: "&amp;", "&" | strip_html | normalize_whitespace | truncate: 160 | jsonify }},
+    "content": {{ p.content | replace: "&middot;", "·" | replace: "&nbsp;", " " | replace: "&amp;", "&" | strip_html | normalize_whitespace | truncate: 1200 | jsonify }}
+  }
+  {%- endif -%}
 {%- endfor %}
 ]
