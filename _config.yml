@@ -4,7 +4,7 @@
 
 # Setup
 title:               "Đề thi HSG Toán Quốc gia (VMO)"
-description:         "Kho số hóa đề thi chính thức và đáp án Kỳ thi chọn học sinh giỏi quốc gia THPT môn Toán (VMO), chuẩn LaTeX."
+description:         "Đề thi chính thức và đáp án Kỳ thi chọn học sinh giỏi quốc gia THPT môn Toán (VMO)."
 url:                 "https://math-vmo.pages.dev"
 baseurl:             ""
 imgurl:              /img
@@ -21,7 +21,7 @@ parallel_localization: true
 t:
   en:
     title: "Vietnamese National Mathematical Olympiad (VMO)"
-    description: "Digitized official exams and answers of the Vietnamese national high school mathematics olympiad (VMO), with LaTeX formulas."
+    description: "Official exams and answers of the Vietnamese national high school mathematics olympiad (VMO)."
     home: "Home"
     chapters: "Chapters"
     language: "Language"
@@ -39,7 +39,7 @@ t:
     open_interactive: "Open the interactive in a new window"
   vi:
     title: "Đề thi HSG Toán Quốc gia (VMO)"
-    description: "Kho số hóa đề thi chính thức và đáp án Kỳ thi chọn học sinh giỏi quốc gia THPT môn Toán (VMO), chuẩn LaTeX."
+    description: "Đề thi chính thức và đáp án Kỳ thi chọn học sinh giỏi quốc gia THPT môn Toán (VMO)."
     home: "Trang chủ"
     chapters: "Các chương"
     language: "Ngôn ngữ"
